@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Navigate } from 'react-router-dom';
 import axios from 'axios';
 import Navbar from './Navbar';
+import API_URL from '../config'; 
 import './Upload.css';
   
 function Upload({ user, onLogout }) {
@@ -50,7 +51,7 @@ function Upload({ user, onLogout }) {
     const token = localStorage.getItem('token');
     console.log('Token:', token ? 'exists' : 'missing'); 
     
-    const response = await axios.post('http://localhost:5000/api/upload/preview', formData, {
+    const response = await axios.post(`${API_URL}/api/upload/preview`, formData, {
       headers: {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'multipart/form-data'
@@ -87,7 +88,7 @@ function Upload({ user, onLogout }) {
 
     try {
       const token = localStorage.getItem('token');
-      await axios.post('http://localhost:5000/api/upload/process',
+      await axios.post(`${API_URL}/api/upload/process`,
         { jobId, columnMapping },
         { headers: { Authorization: `Bearer ${token}` } }
       );

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { Mail, Lock, User, Shield } from 'lucide-react';
+import API_URL from '../config'; 
 import './Login.css';
 
 function Login({ onLogin }) {
@@ -21,7 +22,7 @@ function Login({ onLogin }) {
 
     try {
       const endpoint = isRegister ? '/auth/register' : '/auth/login';
-      const response = await axios.post(`http://localhost:5000/api${endpoint}`, formData);
+      const response = await axios.post(`${API_URL}/api${endpoint}`, formData);
       
       onLogin(response.data.user);
       localStorage.setItem('token', response.data.token);
@@ -143,9 +144,9 @@ function Login({ onLogin }) {
                     onChange={handleChange}
                     className="form-select"
                   >
-                    <option value="Viewer">Viewer - View only access</option>
-                    <option value="Analyst">Analyst - View and analyze</option>
-                    <option value="Admin">Admin - Full access</option>
+                    <option value="Viewer">Viewer</option>
+                    <option value="Analyst">Analyst</option>
+                    <option value="Admin">Admin</option>
                   </select>
                 </div>
               </div>

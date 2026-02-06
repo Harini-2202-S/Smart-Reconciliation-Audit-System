@@ -3,6 +3,7 @@ import axios from 'axios';
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts';
 import { RotateCcw, FileText } from 'lucide-react';
 import Navbar from './Navbar';
+import API_URL from '../config'; 
 import './Dashboard.css';
 
 function Dashboard({ user, onLogout }) {
@@ -22,10 +23,10 @@ function Dashboard({ user, onLogout }) {
     try {
       const timestamp = Date.now();
       const [statsRes, uploadsRes] = await Promise.all([
-        axios.get(`http://localhost:5000/api/data/dashboard?_=${timestamp}`, {
+        axios.get(`${API_URL}/api/data/dashboard?_=${timestamp}`, {
           headers: { Authorization: `Bearer ${token}` }
         }),
-        axios.get(`http://localhost:5000/api/data/uploads?_=${timestamp}`, {
+        axios.get(`${API_URL}/api/data/uploads?_=${timestamp}`, {
           headers: { Authorization: `Bearer ${token}` }
         })
       ]);

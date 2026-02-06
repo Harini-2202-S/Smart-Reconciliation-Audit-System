@@ -1,70 +1,93 @@
-# Getting Started with Create React App
+# ReconcileHub
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Smart Reconciliation & Audit System
 
-## Available Scripts
+A full-stack MERN application for automated transaction reconciliation with comprehensive audit trails and role-based access control.
 
-In the project directory, you can run:
+Live Demo: 
+Frontend: https://smart-reconciliation-audit-system-1-og63.onrender.com
+Backend API: https://smart-reconciliation-audit-system-1enx.onrender.com
 
-### `npm start`
+Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Frontend: React with React Router
+- Backend: Node.js with Express.js
+- Database: MongoDB with Mongoose
+- Authentication: JWT-based authentication
+- File Processing: Multer for uploads, CSV-Parser for parsing
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Project Summary
 
-### `npm test`
+ReconcileHub is a smart reconciliation platform designed to automate the comparison of uploaded transaction data against system records, detect mismatches and duplicates, and maintain an immutable audit trail for all data changes. The system focuses on role-based access control, asynchronous processing, and traceability to support real-world financial reconciliation workflows.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Key Highlights
 
-### `npm run build`
+- Implemented JWT-based authentication with three user roles: Admin, Analyst and Viewer
+- Enforced role-based access control on both frontend routes and backend APIs
+- Built a reconciliation dashboard displaying total, matched, unmatched and duplicate records with reconciliation accuracy
+- Added a pie chart to visualize reconciliation status distribution
+- Implemented auto-refresh of dashboard data every 5 seconds
+- Enabled CSV file upload with preview of the first 20 rows before processing
+- Implemented column mapping for mandatory fields: Transaction ID, Amount, Reference Number and Date
+- Built non-blocking and asynchronous file processing with upload status tracking
+- Implemented exact, partial, duplicate and unmatched reconciliation logic with confidence scoring
+- Tracked mismatched fields for partial matches
+- Implemented immutable audit logs capturing action type, user, old value, new value, source and timestamp
+- Added manual record correction with automatic audit logging
+- Designed separate collections for users, records, reconciliation results, upload jobs and audit logs
+- Implemented database indexes for frequently queried fields
+- Enforced viewers as read-only users
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+How to Run Locally
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. Clone the repository
+   git clone https://github.com/Harini-2202-S/Smart-Reconciliation-Audit-System.git
+   cd smart-recon-audit-sys
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+2. Install backend dependencies
+   cd backend
+   npm install
 
-### `npm run eject`
+3. Configure environment variables
+   Create a .env file inside the backend directory and add
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+        MONGODB_URI=mongodb://localhost:27017/reconcilehub
+        JWT_SECRET=your_secret_key_here
+        PORT=5000
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+4. Seed system records
+   node seed.js
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+5. Start the backend server
+   node server.js
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+6. Install frontend dependencies and start the client
+   cd ../frontend
+   npm install
+   npm start
 
-## Learn More
+The application will run at [http://localhost:3000](http://localhost:3000)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Implemented Features
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- JWT-based user authentication
+- Three user roles: Admin, Analyst and Viewer
+- Role-based route and API protection
+- CSV file upload with preview
+- Column mapping for required transaction fields
+- Asynchronous and non-blocking file processing
+- Upload status tracking
+- Reconciliation logic for exact, partial, duplicate and unmatched records
+- Confidence scoring for reconciliation results
+- Dashboard with summary statistics and chart
+- Auto-refreshing dashboard data
+- Manual record correction
+- Immutable audit trail for all data operations
+- Database indexing for performance
 
-### Code Splitting
+Known Limitations
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Only CSV file uploads are supported
+- No reuse of reconciliation results for unchanged data
+- No visual reconciliation comparison view
+- No visual audit timeline component
